@@ -1,0 +1,35 @@
+default: &default
+  adapter: mysql2
+  encoding: utf8mb4
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: rails_user
+  password: password123
+  host: localhost
+  # socket: /var/run/mysqld/mysqld.sock  # Puedes comentar esto si usas host
+
+development:
+  <<: *default
+  database: Datos_estuadiente
+
+test:
+  <<: *default
+  database: Datos_estuadiente_test
+
+production:
+  primary: &primary_production
+    <<: *default
+    database: Datos_estuadiente_production
+    username: rails_user
+    password: password123
+  cache:
+    <<: *primary_production
+    database: Datos_estuadiente_production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    database: Datos_estuadiente_production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *primary_production
+    database: Datos_estuadiente_production_cable
+    migrations_paths: db/cable_migrate
